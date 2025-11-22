@@ -1,0 +1,109 @@
+﻿<Window x:Class="ClaimSystem.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Claim System"
+        Height="720"
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="LightGray">
+	<Grid>
+		<Border CornerRadius="20" Background="White" Padding="20" Margin="20">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="350"/>
+					<ColumnDefinition Width="10"/>
+					<ColumnDefinition Width="*"/>
+				</Grid.ColumnDefinitions>
+
+				<!-- ==================== SIGN-IN PANEL ==================== -->
+				<StackPanel Name="SignInPanel" HorizontalAlignment="Center" VerticalAlignment="Center">
+					<TextBlock Text="Claim System" FontSize="28" FontWeight="Bold" Foreground="#2D6EB2" HorizontalAlignment="Center"/>
+					<TextBlock Text="Sign In" FontSize="20" FontWeight="SemiBold" Margin="0,10,0,20" HorizontalAlignment="Center"/>
+
+					<TextBlock Text="Username:" FontWeight="Bold"/>
+					<TextBox Name="UsernameBox" Width="250" Height="30" Margin="0,5,0,10" Padding="5"/>
+
+					<TextBlock Text="Password:" FontWeight="Bold"/>
+					<PasswordBox Name="PasswordBox" Width="250" Height="30" Margin="0,5,0,10" Padding="5"/>
+
+					<TextBlock Text="Role:" FontWeight="Bold"/>
+					<ComboBox Name="RoleComboBox" Width="250" Height="30" Margin="0,5,0,15">
+						<ComboBoxItem Content="Lecturer" IsSelected="True"/>
+						<ComboBoxItem Content="Coordinator"/>
+						<ComboBoxItem Content="Manager"/>
+						<ComboBoxItem Content="HR"/>
+					</ComboBox>
+
+					<Button Content="Login" Width="120" Height="35" Background="#2D6EB2"
+                            Foreground="White" FontWeight="Bold" Click="LoginButton_Click"/>
+				</StackPanel>
+
+				<!-- Right side: Dashboards -->
+				<StackPanel Grid.Column="2" Margin="10">
+					<!-- Common header -->
+					<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+						<TextBlock Name="LoggedInUserText" Text="" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+						<Button Content="Logout / Switch User" Width="160" Height="28" Background="#F57C00" Foreground="White" FontWeight="Bold" Click="Logout_Click"/>
+					</StackPanel>
+
+					<!-- ==================== LECTURER DASHBOARD ==================== -->
+					<StackPanel Name="LecturerPanel" Visibility="Collapsed" Margin="0,10,0,0">
+						<TextBlock Text="Lecturer Dashboard" FontSize="24" FontWeight="Bold" Foreground="#2D6EB2" Margin="0,0,0,20"/>
+
+						<StackPanel Orientation="Horizontal" Margin="0,5">
+							<TextBlock Text="Hours Worked:" Width="140" FontWeight="SemiBold"/>
+							<TextBox Name="HoursWorkedBox" Width="120" Height="25" TextChanged="HoursOrRate_TextChanged"/>
+						</StackPanel>
+
+						<StackPanel Orientation="Horizontal" Margin="0,5">
+							<TextBlock Text="Hourly Rate:" Width="140" FontWeight="SemiBold"/>
+							<TextBox Name="HourlyRateBox" Width="120" Height="25" TextChanged="HoursOrRate_TextChanged"/>
+						</StackPanel>
+
+						<StackPanel Orientation="Horizontal" Margin="0,5">
+							<TextBlock Text="Total Amount:" Width="140" FontWeight="SemiBold"/>
+							<TextBox Name="TotalAmountBox" Width="120" Height="25" IsReadOnly="True" Background="#F0F0F0"/>
+						</StackPanel>
+
+						<TextBlock Text="Additional Notes:" FontWeight="SemiBold" Margin="0,10,0,0"/>
+						<TextBox Name="NotesBox" Height="60" Margin="0,5,0,10"/>
+
+						<Button Content="Upload Document" Width="150" Height="30" Background="#4CAF50"
+                                Foreground="White" Margin="0,5,0,0" Click="UploadButton_Click"/>
+						<TextBlock Name="UploadedFileName" Text="" Margin="0,5,0,0" FontStyle="Italic" Foreground="Gray"/>
+
+						<Button Content="Submit Claim" Width="130" Height="35" Background="#2D6EB2"
+                                Foreground="White" FontWeight="Bold" Margin="0,10,0,0" Click="SubmitClaim_Click"/>
+
+						<TextBlock Text="Your Claims:" FontWeight="Bold" FontSize="16" Margin="0,20,0,5"/>
+						<ListBox Name="ClaimsListBox" Height="210" BorderBrush="#2D6EB2" BorderThickness="1"/>
+					</StackPanel>
+
+					<!-- ==================== APPROVAL DASHBOARD ==================== -->
+					<StackPanel Name="ApprovalPanel" Visibility="Collapsed" Margin="0,10,0,0">
+						<TextBlock Name="ApprovalTitle" Text="Approval Dashboard" FontSize="24" FontWeight="Bold"
+                                   Foreground="#2D6EB2" Margin="0,0,0,20"/>
+
+						<TextBlock Text="Pending / Flagged Claims:" FontWeight="Bold" Margin="0,0,0,5"/>
+						<ListBox Name="PendingClaimsListBox" Height="360" BorderBrush="#2D6EB2" BorderThickness="1"/>
+
+						<StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+							<Button Content="Mark Under Review" Width="150" Height="35" Background="#FFC107" Foreground="Black" FontWeight="Bold" Click="MarkUnderReview_Click"/>
+							<Button Content="Approve" Width="100" Height="35" Background="#4CAF50" Foreground="White" FontWeight="Bold" Margin="10,0,0,0" Click="Approve_Click"/>
+							<Button Content="Reject" Width="100" Height="35" Background="#F44336" Foreground="White" FontWeight="Bold" Margin="10,0,0,0" Click="Reject_Click"/>
+							<Button Content="Delete" Width="100" Height="35" Background="#E53935" Foreground="White" FontWeight="Bold" Margin="10,0,0,0" Click="Delete_Click"/>
+						</StackPanel>
+					</StackPanel>
+
+					<!-- ==================== HR DASHBOARD ==================== -->
+					<StackPanel Name="HRPanel" Visibility="Collapsed" Margin="0,10,0,0">
+						<TextBlock Text="HR Dashboard" FontSize="24" FontWeight="Bold" Foreground="#2D6EB2" Margin="0,0,0,20"/>
+						<Button Content="Generate Approved Claims CSV" Width="220" Height="35" Background="#1976D2" Foreground="White" FontWeight="Bold" Click="GenerateCSV_Click"/>
+						<TextBlock Text="(Exports approved claims for selected date range)" FontStyle="Italic" Margin="0,8,0,0"/>
+					</StackPanel>
+				</StackPanel>
+
+			</Grid>
+		</Border>
+	</Grid>
+</Window>
